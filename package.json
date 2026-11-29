@@ -1,0 +1,37 @@
+{
+  "name": "zenithrains-blog",
+  "version": "1.0.0",
+  "description": "Source for [zenithrains.github.io](https://zenithrains.github.io/), a bilingual personal academic website built with Hugo and deployed through GitHub Actions.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ZenithRains/zenithrains.github.io.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/ZenithRains/zenithrains.github.io/issues"
+  },
+  "homepage": "https://github.com/ZenithRains/zenithrains.github.io#readme",
+  "private": "true",
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/rss": "^4.0.19",
+    "astro": "^7.4.13",
+    "hast-util-to-string": "^3.0.1",
+    "katex": "^0.19.1",
+    "notula": "^0.7.0",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0",
+    "smplr": "^1.2.1",
+    "unist-util-visit": "^5.2.0"
+  }
+}

@@ -1,0 +1,62 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const allPosts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+// Loosely coupled bilingual: if a post has both zh and en versions via translationKey,
+// show the zh version on the main index; otherwise show the post as-is (with a subtle EN hint).
+const zhKeys = new Set(
+  allPosts.filter((p) => p.data.lang === 'zh' && p.data.translationKey).map((p) => p.data.translationKey)
+);
+const visiblePosts = allPosts.filter(
+  (p) => p.data.lang === 'zh' || !p.data.translationKey || !zhKeys.has(p.data.translationKey)
+);
+
+const byYear = new Map<number, typeof visiblePosts>();
+for (const post of visiblePosts) {
+  const year = post.data.date.getFullYear();
+  const list = byYear.get(year) ?? [];
+  list.push(post);
+  byYear.set(year, list);
+}
+
+function formatMonthDay(d: Date) {
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${m}.${day}`;
+}
+---
+
+<BaseLayout title="天顶雨" lang="zh" altLangHref="/en/" altLangLabel="EN">
+  <div class="reading-column">
+    {[...byYear.entries()].map(([year, posts]) => (
+      <section class="archive-year" aria-labelledby={`y-${year}`}>
+        <h2 id={`y-${year}`} class="year-heading">{year}</h2>
+        <ol class="entry-list">
+          {posts.map((post) => (
+            <li class="entry-item">
+              <span class="entry-title-wrap">
+                <a
+                  class="entry-title"
+                  href={`/posts/${post.id}/`}
+                  lang={post.data.lang === 'en' ? 'en' : undefined}
+                >
+                  {post.data.title}
+                </a>
+                {post.data.lang === 'en' && (
+                  <span class="lang-hint" aria-label="English">EN</span>
+                )}
+              </span>
+              <time class="entry-date" datetime={post.data.date.toISOString().slice(0, 10)}>
+                {formatMonthDay(post.data.date)}
+              </time>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

@@ -1,6 +1,6 @@
-/public/
-/resources/_gen/
+node_modules/
+dist/
+.astro/
 .DS_Store
-.hugo_build.lock
-hugo_stats.json
-1000006929.JPG
+*.log
+.obsidian/

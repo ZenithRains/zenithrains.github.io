@@ -1,49 +1,35 @@
-# Ruiyi Zhang · 张睿溢
+# 天顶雨 · ZenithRains
 
-Source for [zenithrains.github.io](https://zenithrains.github.io/), a bilingual
-personal academic website built with Hugo and deployed through GitHub Actions.
+Personal essays, reading, and music notes by Ruiyi Zhang (`https://zenithrains.github.io/`).
 
-## Content structure
+## Stack
 
-- `content/en` and `content/zh`: English and Chinese pages
-- `content/*/notes`: short, self-contained notes and observations
-- `content/*/essays`: essays and serialized columns
-- `data/publications.yaml`: shared research records, authors, and manuscript status
-- `data/writing_features.yaml`: curated homepage writing and external translations
-- `data/media.yaml`: cover images and PDF metadata
-- `static/files`: downloadable CV and PDF files
+- **Astro** (pure static HTML/CSS; 0 KB audio/Notula JS on plain-text essays)
+- **Notula (`notula@0.7.0`)** build-time standalone inline SVG engraving (`src/plugins/rehype-notula.mjs`) + on-demand **SplendidGrandPiano (`smplr`)** Web Audio playback (`src/scripts/notula-player.ts`)
+- **Tufte sidenotes** auto-promoted from standard Markdown footnotes `[^id]` (`src/plugins/rehype-tufte-sidenotes.mjs`)
+- **KaTeX** build-time math rendering (`remark-math` + `rehype-katex`)
+- **Loosely coupled bilingual**: `/` (中文主目录) & `/en/` (English entrance)
 
-The English site is the default. A post may exist in only one language; add the
-same `translationKey` to matching English and Chinese files when both versions
-exist.
+## Writing with Obsidian
 
-## Local preview
+Open `src/content/posts/` directly as a standalone Obsidian vault. Standard Markdown footnotes `[^1]`, `$...$` math, and ```` ```notula ```` blocks render identically in Obsidian and on the blog.
 
-```sh
-hugo server --bind 127.0.0.1 --disableFastRender --noHTTPCache
+```yaml
+---
+title: "文章标题"
+subtitle: "可选副题"
+date: 2026-11-29
+lang: zh # or en
+draft: false
+---
 ```
 
-The local preview is available at `http://127.0.0.1:1313/`. Add `--buildDrafts`
-when reviewing unpublished content. Build the production files with:
+Block-level ```` ```notula ```` scores include a subtle `▶ 试听` button by default (with optional `bpm=80 caption="..."` or `noplay` meta flags).
 
-```sh
-hugo --gc --minify
+## Commands
+
+```bash
+npm run dev      # Local dev server
+npm run build    # Static build to ./dist
+npm run preview  # Preview built site
 ```
-
-## Visual system
-
-[DESIGN.md](DESIGN.md) defines the colors, typography, spacing, page composition,
-and component rules. Six files in `assets/css` own the named cascade layers:
-`tokens`, `base`, `layout`, `components`, `utilities`, and `print`. Hugo combines
-them into one minified stylesheet with a content fingerprint. Its build cache key
-also follows source content so preview changes invalidate the correct resource.
-
-Change semantic variables in `tokens.css` first, then the component that owns the
-behavior. Keep language and theme variants in this system. Do not restore the
-retired global CSS override files. Image and font provenance are documented in
-their resource directories.
-
-The [reconstruction verification record](verification/editorial-redesign.md)
-describes completed checks and their limits.
-
-Every push to `main` builds and deploys the site to GitHub Pages automatically.

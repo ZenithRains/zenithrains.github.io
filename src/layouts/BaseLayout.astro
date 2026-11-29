@@ -1,0 +1,226 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  lang?: 'zh' | 'en';
+  hasNotula?: boolean;
+  hasMath?: boolean;
+  altLangHref?: string;
+  altLangLabel?: string;
+}
+
+const {
+  title,
+  description = '张睿溢的随笔、读书与音乐札记。',
+  lang = 'zh',
+  hasNotula = false,
+  hasMath = false,
+  altLangHref = lang === 'zh' ? '/en/' : '/',
+  altLangLabel = lang === 'zh' ? 'EN' : '中文',
+} = Astro.props;
+
+const isEn = lang === 'en';
+const brandName = isEn ? 'ZenithRains' : '天顶雨';
+const homeHref = isEn ? '/en/' : '/';
+const pageTitle = title === brandName ? brandName : `${title} · ${brandName}`;
+---
+
+<!doctype html>
+<html lang={isEn ? 'en' : 'zh-CN'} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title={brandName} href="/rss.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+SC:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    {hasMath && (
+      <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css"
+        crossorigin="anonymous"
+      />
+    )}
+    <script is:inline>
+      (function () {
+        var saved = localStorage.getItem('zenithrains-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.dataset.theme = saved;
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a href={homeHref} class="site-brand">{brandName}</a>
+        <nav class="site-nav" aria-label={isEn ? 'Primary navigation' : '主导航'}>
+          <a href={homeHref}>{isEn ? 'Index' : '目录'}</a>
+          <a href={altLangHref}>{altLangLabel}</a>
+          <button type="button" data-theme-toggle aria-pressed="false">
+            {isEn ? 'Dark' : '深色'}
+          </button>
+        </nav>
+      </header>
+
+      <main>
+        <slot />
+      </main>
+
+      <footer class="colophon">
+        {isEn ? (
+          <div>
+            Essays, reading, and music notes by Ruiyi Zhang. Academic homepage at{' '}
+            <a href="https://sites.google.com/view/ruiyizhang/" target="_blank" rel="noopener">
+              sites.google.com/view/ruiyizhang
+            </a>
+            , music engraving engine at{' '}
+            <a href="https://zenithrains.github.io/notula/" target="_blank" rel="noopener">
+              Notula
+            </a>
+            .
+          </div>
+        ) : (
+          <div>
+            张睿溢的随笔、读书与音乐札记。学术简历与论文见{' '}
+            <a href="https://sites.google.com/view/ruiyizhang/" target="_blank" rel="noopener">
+              学术主页
+            </a>
+            ，乐谱排版引擎见{' '}
+            <a href="https://zenithrains.github.io/notula/" target="_blank" rel="noopener">
+              Notula
+            </a>
+            。
+          </div>
+        )}
+        <div>
+          <a href="/rss.xml">RSS</a> ·{' '}
+          <a href="https://github.com/ZenithRains" target="_blank" rel="noopener">GitHub</a> ·{' '}
+          <a href="mailto:ruiyizhang@buaa.edu.cn">ruiyizhang@buaa.edu.cn</a>
+        </div>
+      </footer>
+    </div>
+
+    <script is:inline data-en={isEn ? '1' : '0'}>
+      (function () {
+        var root = document.documentElement;
+        var btn = document.querySelector('[data-theme-toggle]');
+        var isEn = document.currentScript?.dataset.en === '1';
+        function sync() {
+          if (!btn) return;
+          var dark = root.dataset.theme === 'dark';
+          btn.textContent = isEn ? (dark ? 'Light' : 'Dark') : (dark ? '浅色' : '深色');
+          btn.setAttribute('aria-pressed', String(dark));
+        }
+        sync();
+        btn?.addEventListener('click', function () {
+          root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          localStorage.setItem('zenithrains-theme', root.dataset.theme);
+          sync();
+        });
+
+        // Mobile sidenote accessibility
+        document.querySelectorAll('.sidenote-number').forEach(function (label) {
+          label.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              var input = document.getElementById(label.getAttribute('for'));
+              if (input) {
+                input.checked = !input.checked;
+                label.setAttribute('aria-expanded', String(input.checked));
+              }
+            }
+          });
+          label.addEventListener('click', function () {
+            var input = document.getElementById(label.getAttribute('for'));
+            if (input) {
+              requestAnimationFrame(function () {
+                label.setAttribute('aria-expanded', String(input.checked));
+              });
+            }
+          });
+        });
+      })();
+    </script>
+
+    {hasNotula && (
+      <script>
+        let playerModPromise: Promise<typeof import('../scripts/notula-player')> | null = null;
+        let activePlayer: { stop(): void } | null = null;
+        let activeBtn: HTMLButtonElement | null = null;
+
+        function resetBtn(btn: HTMLButtonElement | null) {
+          if (!btn) return;
+          btn.classList.remove('is-playing');
+          const glyph = btn.querySelector('.play-glyph');
+          const label = btn.querySelector('.play-label');
+          if (glyph) glyph.textContent = '▶';
+          if (label) label.textContent = '试听';
+        }
+
+        document.addEventListener('click', async (e) => {
+          const target = e.target as HTMLElement | null;
+          const btn = target?.closest('.notula-play-btn') as HTMLButtonElement | null;
+          if (!btn) return;
+
+          const figure = btn.closest('.notula-figure') as HTMLElement | null;
+          const dsl = figure?.dataset.notulaSource;
+          const bpm = Number(figure?.dataset.bpm || 84);
+          if (!dsl) return;
+
+          if (activeBtn === btn && activePlayer) {
+            activePlayer.stop();
+            activePlayer = null;
+            resetBtn(btn);
+            activeBtn = null;
+            return;
+          }
+
+          if (activePlayer) {
+            activePlayer.stop();
+            activePlayer = null;
+            resetBtn(activeBtn);
+          }
+
+          const labelEl = btn.querySelector('.play-label');
+          if (labelEl) labelEl.textContent = '载入钢琴…';
+
+          try {
+            playerModPromise ??= import('../scripts/notula-player');
+            const { playNotulaGrandPiano } = await playerModPromise;
+            activeBtn = btn;
+            btn.classList.add('is-playing');
+            const glyph = btn.querySelector('.play-glyph');
+            if (glyph) glyph.textContent = '■';
+            if (labelEl) labelEl.textContent = '停止';
+
+            activePlayer = await playNotulaGrandPiano(dsl, bpm, figure, () => {
+              if (activeBtn === btn) {
+                resetBtn(btn);
+                activePlayer = null;
+                activeBtn = null;
+              }
+            });
+          } catch (err) {
+            console.error(err);
+            resetBtn(btn);
+            if (labelEl) labelEl.textContent = '播放失败';
+          }
+        });
+      </script>
+    )}
+  </body>
+</html>

@@ -1,0 +1,49 @@
+/* Shared design tokens for 天顶雨 (ZenithRains) & future /notula/ series cohesion */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #FDFCFA;
+  --ink: #111111;
+  --muted: #595959;
+  --accent: #244235;
+  --notula-active: #B23A2A;
+  --rule: #E3E1DC;
+  --rule-strong: #111111;
+  --quote-rule: #111111;
+  --code-bg: rgba(17, 17, 17, 0.048);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121211;
+  --ink: #EBEAE6;
+  --muted: #999893;
+  --accent: #7FA895;
+  --notula-active: #7FA895;
+  --rule: #292926;
+  --rule-strong: #EBEAE6;
+  --quote-rule: #EBEAE6;
+  --code-bg: rgba(235, 234, 230, 0.08);
+}
+
+:root {
+  /* Strictly 2 font families: EB Garamond (Latin) + Noto Serif SC (CJK) */
+  --font-display: "EB Garamond", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --font-body: "EB Garamond", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+
+  /* 3-size body discipline (brand & h1 exempt) */
+  --text-brand: 1.55rem;
+  --text-h1: 2rem;
+  --text-h2: 1.32rem;
+  --text-body: 1.09rem;
+  --text-sm: 0.875rem;
+
+  --line-body: 1.9;
+  --line-heading: 1.3;
+
+  --shell-width: 64rem;
+  --measure: 37.5rem;
+  --gutter: 2.25rem;
+  --space-top: 3.75rem;
+  --space-after-header: 3.25rem;
+}

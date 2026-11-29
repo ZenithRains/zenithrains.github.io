@@ -1,0 +1,575 @@
+@import "./tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--line-body);
+  transition: background-color 180ms ease-out, color 180ms ease-out;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.24em;
+  transition: color 160ms ease-out, text-decoration-color 160ms ease-out;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Layout shell: left-aligned pamphlet column with right margin for Tufte sidenotes */
+.page-shell {
+  max-width: var(--shell-width);
+  margin: 0 auto;
+  padding: var(--space-top) var(--gutter) 5.5rem;
+}
+
+/* Header: single compact line, 1px strong ink rule */
+.site-header {
+  max-width: var(--measure);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-bottom: 1.05rem;
+  border-bottom: 1px solid var(--rule-strong);
+  margin-bottom: var(--space-after-header);
+}
+
+.site-brand {
+  font-family: var(--font-display);
+  font-size: var(--text-brand);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-nav {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.site-nav a,
+.site-nav button {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--muted);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.site-nav a:hover,
+.site-nav button:hover,
+.site-nav a:focus-visible,
+.site-nav button:focus-visible {
+  color: var(--ink);
+}
+
+/* Chronological archive index */
+.reading-column {
+  max-width: var(--measure);
+}
+
+.archive-year {
+  margin-bottom: 2.6rem;
+}
+
+.year-heading {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  margin: 0 0 0.9rem;
+  letter-spacing: 0.03em;
+}
+
+.entry-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.entry-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 0.48rem 0;
+}
+
+.entry-title-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.entry-title {
+  font-size: var(--text-body);
+  line-height: 1.55;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+}
+
+.entry-title:hover,
+.entry-title:focus-visible {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+
+.lang-hint {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  letter-spacing: 0.03em;
+}
+
+.entry-date {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+/* Essay reading view */
+.essay {
+  position: relative;
+  max-width: var(--measure);
+}
+
+.essay-header {
+  margin-bottom: 2.35rem;
+}
+
+.essay-title {
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  font-weight: 500;
+  line-height: var(--line-heading);
+  letter-spacing: -0.015em;
+  margin: 0 0 0.7rem;
+}
+
+.essay-subtitle {
+  margin: 0 0 0.6rem;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.essay-meta {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.essay-meta a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.essay-meta a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.meta-sep {
+  margin: 0 0.5rem;
+}
+
+/* Essay body */
+.essay-body p {
+  margin: 0 0 1.35rem;
+}
+
+.essay-body h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 500;
+  line-height: 1.38;
+  margin: 2.75rem 0 1rem;
+  letter-spacing: -0.01em;
+}
+
+.essay-body h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-weight: 600;
+  line-height: 1.45;
+  margin: 2rem 0 0.85rem;
+}
+
+.essay-body h4 {
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-weight: 500;
+  color: var(--muted);
+  margin: 1.6rem 0 0.65rem;
+}
+
+.essay-body hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 2.5rem 0;
+}
+
+.essay-body blockquote {
+  margin: 1.75rem 0;
+  padding: 0.1rem 0 0.1rem 1.25rem;
+  border-left: 2px solid var(--quote-rule);
+  color: var(--muted);
+}
+
+.essay-body blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.essay-body ul,
+.essay-body ol {
+  margin: 0 0 1.35rem;
+  padding-left: 1.5rem;
+}
+
+.essay-body li {
+  margin-bottom: 0.4rem;
+}
+
+.essay-body code {
+  font-size: 0.88em;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  padding: 0.08em 0.28em;
+  background: var(--code-bg);
+  border-radius: 2px;
+}
+
+.essay-body pre {
+  overflow-x: auto;
+  padding: 1rem 1.15rem;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  background: var(--code-bg);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  margin: 1.75rem 0;
+}
+
+.essay-body pre code {
+  background: none;
+  padding: 0;
+}
+
+.essay-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2rem 0;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.essay-body th,
+.essay-body td {
+  text-align: left;
+  padding: 0.55rem 0.75rem 0.55rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.essay-body th {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.essay-body a {
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+}
+
+.essay-body a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.essay-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 2rem 0;
+}
+
+/* KaTeX display math: clean horizontal scroll on very long equations */
+.essay-body .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.4rem 0;
+  margin: 1.75rem 0;
+}
+.essay-body .katex-display > .katex {
+  white-space: nowrap;
+}
+
+/* Inline Notula symbols */
+.notula-micro-inline,
+.notula-compact-inline {
+  display: inline-flex;
+  vertical-align: -0.2em;
+  margin: 0 0.16em;
+}
+
+.notula-micro-inline svg {
+  height: 1.25em;
+  width: auto;
+}
+
+.notula-compact-inline svg {
+  height: 2em;
+  width: auto;
+}
+
+/* Block-level Notula score: printed directly on paper */
+.notula-figure {
+  margin: 2rem 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.notula-stage {
+  overflow-x: auto;
+  padding: 0.35rem 0;
+}
+
+.notula-stage.is-panorama {
+  padding-bottom: 0.65rem;
+}
+
+.notula-stage svg,
+.notula-micro-inline svg,
+.notula-compact-inline svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  color: var(--ink);
+}
+
+/* Panorama mode: keep native engraving scale and allow horizontal scrolling */
+.notula-stage.is-panorama svg {
+  max-width: none;
+  flex-shrink: 0;
+}
+
+/* Active note highlight during playback */
+.notula-playing,
+.notula-playing * {
+  fill: var(--notula-active) !important;
+  stroke: var(--notula-active) !important;
+}
+
+/* Dark-mode engraving ink adaptation */
+.notula-score [fill="#18181b"],
+.notula-micro-inline [fill="#18181b"],
+.notula-micro-inline svg path,
+.notula-compact-inline [fill="#18181b"] {
+  fill: currentColor;
+}
+
+.notula-score [stroke="#18181b"],
+.notula-micro-inline [stroke="#18181b"],
+.notula-compact-inline [stroke="#18181b"] {
+  stroke: currentColor;
+}
+
+.notula-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.55rem;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.notula-play-btn {
+  background: none;
+  border: none;
+  padding: 0.15rem 0.25rem;
+  font: inherit;
+  font-size: var(--text-sm);
+  color: var(--muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  flex-shrink: 0;
+  transition: color 160ms ease-out;
+}
+
+.notula-play-btn:hover,
+.notula-play-btn:focus-visible,
+.notula-play-btn.is-playing {
+  color: var(--accent);
+}
+
+.play-glyph {
+  font-size: 0.78em;
+}
+
+/* Tufte Sidenotes */
+.sidenote-number {
+  font-size: 0.75em;
+  vertical-align: super;
+  line-height: 0;
+  margin-left: 0.14em;
+  color: var(--accent);
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.sidenote-ref {
+  color: var(--accent);
+  margin-right: 0.2em;
+  font-variant-numeric: tabular-nums;
+}
+
+.sidenote {
+  font-size: var(--text-sm);
+  line-height: 1.62;
+  color: var(--muted);
+}
+
+@media (min-width: 1120px) {
+  .sidenote {
+    float: right;
+    clear: right;
+    width: 16.5rem;
+    margin-right: -19.5rem;
+    margin-top: 0.2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .sidenote-number {
+    cursor: default;
+  }
+}
+
+@media (max-width: 1119px) {
+  .sidenote {
+    display: none;
+  }
+  .sidenote-toggle:checked + .sidenote {
+    display: block;
+    margin: 0.75rem 0 1rem;
+    padding: 0.5rem 0 0.5rem 0.95rem;
+    border-left: 2px solid var(--rule);
+  }
+}
+
+/* Pagination & Colophon footer */
+.essay-pagination {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.essay-pagination a {
+  text-decoration: none;
+}
+
+.essay-pagination a:hover {
+  color: var(--ink);
+}
+
+.colophon {
+  max-width: var(--measure);
+  margin-top: 4.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  font-size: var(--text-sm);
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.colophon a {
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+}
+
+.colophon a:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .page-shell {
+    padding: 1.75rem 1.25rem 4rem;
+  }
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+  .notula-caption {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+}
+
+/* Print as clean pamphlet */
+@media print {
+  :root,
+  [data-theme="dark"] {
+    --bg: #ffffff;
+    --ink: #000000;
+    --muted: #444444;
+    --rule: #cccccc;
+    --rule-strong: #000000;
+  }
+  .site-nav,
+  .notula-play-btn,
+  .essay-pagination {
+    display: none !important;
+  }
+  .page-shell {
+    padding: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

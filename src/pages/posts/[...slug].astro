@@ -1,0 +1,107 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+    (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+  );
+
+  return posts.map((post, idx) => {
+    const translation = post.data.translationKey
+      ? posts.find(
+          (other) =>
+            other.id !== post.id &&
+            other.data.translationKey === post.data.translationKey
+        )
+      : undefined;
+
+    // Prev/next within same language (or overall if single-language)
+    const sameLang = posts.filter((p) => p.data.lang === post.data.lang);
+    const langIdx = sameLang.findIndex((p) => p.id === post.id);
+    const newer = langIdx > 0 ? sameLang[langIdx - 1] : undefined;
+    const older = langIdx < sameLang.length - 1 ? sameLang[langIdx + 1] : undefined;
+
+    return {
+      params: { slug: post.id },
+      props: { post, translation, newer, older },
+    };
+  });
+}
+
+const { post, translation, newer, older } = Astro.props;
+const { Content } = await render(post);
+
+const rawBody = post.body ?? '';
+const hasNotula = /```notula\b/.test(rawBody);
+const hasMath = /\$\$[\s\S]+?\$\$|\$[^$\n]+\$/.test(rawBody);
+
+const isEn = post.data.lang === 'en';
+const dateStr = isEn
+  ? post.data.date.toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    })
+  : `${post.data.date.getFullYear()} 年 ${post.data.date.getMonth() + 1} 月 ${post.data.date.getDate()} 日`;
+
+const altLangHref = translation
+  ? `/posts/${translation.id}/`
+  : isEn
+    ? '/'
+    : '/en/';
+const altLangLabel = isEn ? '中文' : 'EN';
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.summary ?? post.data.subtitle ?? post.data.title}
+  lang={post.data.lang}
+  hasNotula={hasNotula}
+  hasMath={hasMath}
+  altLangHref={altLangHref}
+  altLangLabel={altLangLabel}
+>
+  <article class="essay" lang={isEn ? 'en' : 'zh-CN'}>
+    <header class="essay-header">
+      <h1 class="essay-title">{post.data.title}</h1>
+      {post.data.subtitle && <p class="essay-subtitle">{post.data.subtitle}</p>}
+      <p class="essay-meta">
+        <time datetime={post.data.date.toISOString().slice(0, 10)}>{dateStr}</time>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <a href={isEn ? '/en/' : '/'}>{isEn ? 'Back to index' : '返回目录'}</a>
+        {translation && (
+          <>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <a href={`/posts/${translation.id}/`}>
+              {translation.data.lang === 'en' ? 'Read in English' : '阅读中文版'}
+            </a>
+          </>
+        )}
+      </p>
+    </header>
+
+    <div class="essay-body">
+      <Content />
+    </div>
+
+    {(newer || older) && (
+      <nav class="essay-pagination" aria-label={isEn ? 'Adjacent posts' : '前后篇'}>
+        <span>
+          {newer && (
+            <a href={`/posts/${newer.id}/`}>
+              ← {isEn ? 'Newer: ' : '较新：'}{newer.data.title}
+            </a>
+          )}
+        </span>
+        <span>
+          {older && (
+            <a href={`/posts/${older.id}/`}>
+              {isEn ? 'Older: ' : '较早：'}{older.data.title} →
+            </a>
+          )}
+        </span>
+      </nav>
+    )}
+  </article>
+</BaseLayout>
