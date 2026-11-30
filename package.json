@@ -30,6 +30,7 @@
     "katex": "^0.19.1",
     "notula": "^0.9.2",
     "rehype-katex": "^7.0.1",
+    "remark-cjk-friendly": "^2.3.4",
     "remark-math": "^6.0.0",
     "unist-util-visit": "^5.2.0"
   }

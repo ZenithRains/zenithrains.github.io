@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import remarkCjkFriendly from 'remark-cjk-friendly';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import remarkNotula from './src/plugins/remark-notula.mjs';
@@ -8,7 +9,7 @@ export default defineConfig({
   site: 'https://zenithrains.github.io',
   output: 'static',
   markdown: {
-    remarkPlugins: [remarkNotula, remarkMath],
+    remarkPlugins: [remarkCjkFriendly, remarkNotula, remarkMath],
     rehypePlugins: [
       rehypeKatex,
       rehypeTufteSidenotes,
